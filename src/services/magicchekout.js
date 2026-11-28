@@ -15,7 +15,7 @@ const razorpayPaymentOrder = async (carts) => {
 
 const razorpayPaymentVerify = async (razorpay_order_id, razorpay_payment_id, razorpay_signature) => {
   try {
-    const response = await axios.post(`${import.meta.env.VITE_API_URL}/user/razorpay/`, { razorpay_order_id, razorpay_payment_id, razorpay_signature });
+    const response = await axios.post(`${import.meta.env.VITE_API_URL}/user/razorpay/varify-payment`, { razorpay_order_id, razorpay_payment_id, razorpay_signature });
     console.log("payment verify respons", response)
     return response.data;
   } catch (error) {
