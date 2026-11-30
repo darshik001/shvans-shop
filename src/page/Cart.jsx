@@ -112,23 +112,49 @@ const Cart = () => {
 
 
     const handaleCheckout = async () => {
-        setLoading(true)
+
         if (!carts || carts.length === 0) {
-            toast.error("Your cart is empty. Please add items to proceed to checkout.");
+            toast.error(
+                "Your cart is empty. Please add items to proceed to checkout."
+            );
             return;
         }
 
-        let result = await razorpayMagickchekout(carts, navigate, dispatch)
-        if (result.error) {
-            setLoading(false)
-            toast.error(result.error)
-            return
-        } else {
-            setLoading(false)
-            toast.success(result.message)
-            return
+        setLoading(true);
+
+        try {
+
+            const result = await razorpayMagickchekout(
+                carts,
+                navigate,
+                dispatch
+            );
+
+            if (result?.cancelled) {
+                return;
+            }
+
+            if (result?.error) {
+        setLoading(false);
+
+                toast.error(result.error);
+                return;
+            }
+
+            if (result?.message) {
+                toast.success(result.message);
+            }
+
+        } catch (error) {
+        setLoading(false);
+
+            toast.error(error.message || "Something went wrong");
+
+        } finally {
+
+            setLoading(false);
         }
-    }
+    };
 
     return (
         <div className="min-h-screen bg-[#faf8f5] py-12 px-4 sm:px-6 lg:px-10">

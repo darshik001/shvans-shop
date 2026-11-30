@@ -26,7 +26,11 @@ const razorpayPaymentVerify = async (razorpay_order_id, razorpay_payment_id, raz
 
 
 
-export const razorpayMagickchekout = async (carts, navigate,dispatch) => {
+export const razorpayMagickchekout = async (
+  carts,
+  navigate,
+  dispatch
+) => {
   try {
     // Create Razorpay Order
     const paymentOrder = await razorpayPaymentOrder(carts);
@@ -35,64 +39,101 @@ export const razorpayMagickchekout = async (carts, navigate,dispatch) => {
       return { error: paymentOrder.error };
     }
 
-    console.log("Payment Order:", paymentOrder);
-
     const order = paymentOrder.PaymentOrder;
 
     if (!order?.id) {
       return { error: "Razorpay order ID not found" };
     }
 
-    // Magic Checkout Options
-    const options = {
-      key:
-        paymentOrder.razorpayKey ||
-        import.meta.env.VITE_RAZORPAY_KEY_ID,
+    return await new Promise((resolve) => {
 
-      one_click_checkout: true,
-      order_id: order.id,
-      show_coupons: true,
+      // Magic Checkout Options
+      const options = {
+        key:
+          paymentOrder.razorpayKey ||
+          import.meta.env.VITE_RAZORPAY_KEY_ID,
 
-      // Payment Success
-      handler: async function (response) {
-        console.log("Payment Success:", response);
+        one_click_checkout: true,
+        order_id: order.id,
+        show_coupons: true,
 
-        // Verify Payment
-        const verifyResponse = await razorpayPaymentVerify(response.razorpay_order_id,response.razorpay_payment_id,response.razorpay_signature);
+        // Payment Success
+        handler: async function (response) {
+          try {
 
-          console.log(verifyResponse,"verifyResponse")
-        // Payment Verified
-        if (verifyResponse.success && verifyResponse.order) {
-          dispatch(ClearCarts())
-          navigate("/order-success", {
-            state: {
-              order: verifyResponse.order,
-            },
-            replace: true,
-          });
+            // Verify Payment
+            const verifyResponse = await razorpayPaymentVerify(
+              response.razorpay_order_id,
+              response.razorpay_payment_id,
+              response.razorpay_signature
+            );
 
-          return { message: verifyResponse.message || "Order Placed Successfully" }
-        }
+            console.log(verifyResponse, "verifyResponse");
 
-        if (verifyResponse.error) {
-          return { error: verifyResponse.error || "Payment verification failed" }
-        }
-      },
-    };
+            // Payment Verified
+            if (verifyResponse.success && verifyResponse.order) {
 
-    // Open Magic Checkout
-    const razorpay = new window.Razorpay(options);
+              dispatch(ClearCarts());
 
-    razorpay.on("payment.failed", function (response) {
-      console.log("Payment Failed:", response.error);
-      return { error: response.error?.description || "Payment failed. Please try again." }
+              navigate("/order-success", {
+                state: {
+                  order: verifyResponse.order,
+                },
+                replace: true,
+              });
+
+              return resolve({
+                message:
+                  verifyResponse.message ||
+                  "Order Placed Successfully",
+              });
+            }
+
+            return resolve({
+              error:
+                verifyResponse.error ||
+                "Payment verification failed",
+            });
+
+          } catch (error) {
+
+            return resolve({
+              error: error.message || "Payment verification failed",
+            });
+
+          }
+        },
+
+        // Checkout Closed
+        modal: {
+          ondismiss: function () {
+            resolve({
+              cancelled: true,
+            });
+          },
+        },
+      };
+
+      // Open Magic Checkout
+      const razorpay = new window.Razorpay(options);
+
+      // Payment Failed
+      razorpay.on("payment.failed", function (response) {
+
+        console.log("Payment Failed:", response.error);
+
+        resolve({
+          error:
+            response.error?.description ||
+            "Payment failed. Please try again.",
+        });
+      });
+
+      razorpay.open();
     });
 
-    razorpay.open();
-
-
-
   } catch (error) {
+
     console.log("Magic Checkout Error:", error);
 
     return {
