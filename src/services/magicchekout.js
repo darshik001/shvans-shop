@@ -72,8 +72,9 @@ export const razorpayMagickchekout = async (
             // Payment Verified
             if (verifyResponse.success && verifyResponse.order) {
             console.log("Running")
-              dispatch(ClearCarts());
-
+              const result = dispatch(ClearCarts());
+console.log("ClearCarts Result:", result);
+    console.log("After ClearCarts");
               navigate("/order-success", {
                 state: {
                   order: verifyResponse.order,
