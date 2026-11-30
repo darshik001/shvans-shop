@@ -150,7 +150,7 @@ export const ClearCarts = createAsyncThunk(
     'carts/clear',
     async (_, { rejectWithValue, getState }) => {
         try {
-            const { AccessToken, isLogin } = getState.userAuth
+            const { AccessToken, isLogin } = getState().userAuth;
             if (!isLogin) {
                 localStorage.removeItem('carts')
             } else {
