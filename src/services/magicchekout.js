@@ -61,7 +61,7 @@ export const razorpayMagickchekout = async (carts, navigate,dispatch) => {
         // Verify Payment
         const verifyResponse = await razorpayPaymentVerify(response.razorpay_order_id,response.razorpay_payment_id,response.razorpay_signature);
 
-
+          console.log(verifyResponse,"verifyResponse")
         // Payment Verified
         if (verifyResponse.success && verifyResponse.order) {
           dispatch(ClearCarts())
@@ -72,7 +72,7 @@ export const razorpayMagickchekout = async (carts, navigate,dispatch) => {
             replace: true,
           });
 
-          return { message: verifyResponse.message }
+          return { message: verifyResponse.message || "Order Placed Successfully" }
         }
 
         if (verifyResponse.error) {
