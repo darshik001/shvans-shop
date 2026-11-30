@@ -14,9 +14,7 @@ const Cart = () => {
     const carts = useSelector((state) => state.carts.carts || []);
     const products = useSelector((state) => state.userProducts.products || []);
 
-    const isLoading = useSelector(
-        (state) => state.carts.isLoading
-    );
+    const isLoading = useSelector((state) => state.carts.isLoading);
     const [loading, setLoading] = useState(false)
 
     // Find product and variant details
@@ -121,7 +119,7 @@ const Cart = () => {
         }
 
         let result = await razorpayMagickchekout(carts, navigate, dispatch)
-
+         console.log(result)
         if (result.error) {
             setLoading(false)
             toast.error(result.error)

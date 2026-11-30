@@ -59,13 +59,8 @@ export const razorpayMagickchekout = async (carts, navigate,dispatch) => {
         console.log("Payment Success:", response);
 
         // Verify Payment
-        const verifyResponse = await razorpayPaymentVerify(
-          response.razorpay_order_id,
-          response.razorpay_payment_id,
-          response.razorpay_signature
-        );
+        const verifyResponse = await razorpayPaymentVerify(response.razorpay_order_id,response.razorpay_payment_id,response.razorpay_signature);
 
-        console.log("Verified Order:", verifyResponse);
 
         // Payment Verified
         if (verifyResponse.success && verifyResponse.order) {
