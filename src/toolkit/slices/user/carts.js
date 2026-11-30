@@ -155,6 +155,7 @@ export const ClearCarts = createAsyncThunk(
                 localStorage.removeItem('carts')
             } else {
                 const response = await axios.delete(`${APIURL}/user/cart/clear`, {}, { headers: { authorization: `Bearer ${AccessToken}` } });
+                console.log(response.data)
                 return response.data
             }
 

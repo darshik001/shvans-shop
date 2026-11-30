@@ -4,7 +4,6 @@ import { ClearCarts } from "../toolkit/slices/user/carts";
 const razorpayPaymentOrder = async (carts) => {
   try {
     const response = await axios.post(`${import.meta.env.VITE_API_URL}/user/razorpay/payment-order`, { carts });
-    console.log("payment order respons", response)
     return response.data;
   } catch (error) {
     return { error: error.response.data.message || error.message || "An error occurred while creating the payment order." };
@@ -72,7 +71,7 @@ export const razorpayMagickchekout = async (
 
             // Payment Verified
             if (verifyResponse.success && verifyResponse.order) {
-
+            console.log("Running")
               dispatch(ClearCarts());
 
               navigate("/order-success", {
