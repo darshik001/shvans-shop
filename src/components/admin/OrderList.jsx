@@ -77,6 +77,7 @@ const DetailSection = ({ title, icon: Icon, children }) => (
     </section>
 );
 
+
 const OrderDetailsModal = ({ order, onClose }) => {
     if (!order) return null;
 
