@@ -1,5 +1,6 @@
 import axios from "axios";
 import { ClearCarts } from "../toolkit/slices/user/carts";
+import { GetUserOrders } from "../toolkit/slices/user/userOrder";
 
 const razorpayPaymentOrder = async (carts) => {
   try {
@@ -72,6 +73,7 @@ export const razorpayMagickchekout = async (
             // Payment Verified
             if (verifyResponse.success && verifyResponse.order) {
              dispatch(ClearCarts());
+             dispatch(GetUserOrders());
 
               navigate("/order-success", {
                 state: {

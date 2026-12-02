@@ -860,6 +860,7 @@ const Profile = () => {
                                 {canCancel && (
                                   <button
                                     type="button"
+                                    disabled={orderLoading}
                                     onClick={() => handleCancelOrder(order)}
                                     className="inline-flex items-center justify-center gap-2 border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700 transition hover:bg-red-600 hover:text-white"
                                   >
