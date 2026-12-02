@@ -14,11 +14,7 @@ const OrderSuccess = () => {
   const order = location.state?.order;
 
   // Order items (તારા model પ્રમાણે key adjust કરી શકાશે)
-  const items =
-    order?.items ||
-    order?.products ||
-    order?.orderItems ||
-    [];
+  const items = order?.items ||[];
 
   // Total amount
   const totalAmount =

@@ -55,8 +55,7 @@ const formatStatus = (status) =>
         ?.replaceAll("_", " ")
         .replace(/\b\w/g, (char) => char.toUpperCase()) || "-";
 
-const money = (value) =>
-    `₹${Number(value || 0).toLocaleString("en-IN")}`;
+const money = (value) =>`₹${Number(value || 0).toLocaleString("en-IN")}`;
 
 const InfoItem = ({ label, value, icon: Icon }) => (
     <div className="min-w-0">
@@ -88,13 +87,12 @@ const OrderDetailsModal = ({ order, onClose }) => {
     const items = Array.isArray(order.items) ? order.items : [];
 
     const addressText = [
-        address.address,
-        address.addressLine1,
-        address.addressLine2,
-        address.landmark,
+        address.tag,
+        address.line1,
+        address.line2,
         address.city,
         address.state,
-        address.pincode,
+        address.zipcode,
         address.country,
     ].filter(Boolean).join(", ");
 
@@ -198,11 +196,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                                 <div className="sm:col-span-2">
                                     <InfoItem
                                         label="Full Address"
-                                        value={
-                                            addressText ||
-                                            address.fullAddress ||
-                                            "-"
-                                        }
+                                        value={addressText ||address.fullAddress ||"-"}
                                     />
                                 </div>
                             </div>
@@ -331,8 +325,8 @@ const OrderDetailsModal = ({ order, onClose }) => {
                                     value={payment.razorpay_order_id}
                                 />
                                 <InfoItem
-                                    label="Transaction ID"
-                                    value={payment.transactionId}
+                                    label="Completed At"
+                                    value={formatDate(payment.completeAt)}
                                 />
                             </div>
                         </DetailSection>
@@ -346,19 +340,19 @@ const OrderDetailsModal = ({ order, onClose }) => {
                                 />
                                 <InfoItem
                                     label="AWB Code"
-                                    value={shipment.awb_code}
+                                    value={shipment.awb_number}
                                 />
                                 <InfoItem
                                     label="Courier Name"
-                                    value={shipment.courier_name}
+                                    value={shipment.courier_partner}
                                 />
                                 <InfoItem
                                     label="Courier Company ID"
-                                    value={shipment.courier_company_id}
+                                    value={shipment.courier_id}
                                 />
                                 <InfoItem
                                     label="Shipment Status"
-                                    value={formatStatus(shipment.status)}
+                                    value={formatStatus(order.status)}
                                 />
                                 <InfoItem
                                     label="Tracking URL"
@@ -384,7 +378,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                             <div className="ml-auto max-w-md space-y-3">
                                 <div className="flex justify-between text-sm text-gray-600">
                                     <span>Subtotal</span>
-                                    <span>{money(order.subtotal)}</span>
+                                    <span>{money(order.total)}</span>
                                 </div>
 
                                 <div className="flex justify-between text-sm text-gray-600">
@@ -392,20 +386,17 @@ const OrderDetailsModal = ({ order, onClose }) => {
                                     <span>{money(order.discount)}</span>
                                 </div>
 
-                                <div className="flex justify-between text-sm text-gray-600">
-                                    <span>Coupon Discount</span>
-                                    <span>{money(order.couponDiscount)}</span>
-                                </div>
+                               
 
                                 <div className="flex justify-between text-sm text-gray-600">
                                     <span>Shipping Charge</span>
-                                    <span>{money(order.shippingCharges ?? order.shippingCharge)}</span>
+                                    <span>{money(order.shippingcharges )}</span>
                                 </div>
 
                                 <div className="border-t border-gray-200 pt-3">
                                     <div className="flex justify-between text-lg font-bold text-[#a77b51]">
                                         <span>Grand Total</span>
-                                        <span>{money(order.total)}</span>
+                                        <span>{money((order.total + order.shippingcharges - order.discount))}</span>
                                     </div>
                                 </div>
                             </div>
@@ -794,7 +785,7 @@ const OrderList = () => {
                                         </td>
 
                                         <td className="px-5 py-4 font-semibold text-gray-800">
-                                            {money(order.total)}
+                                            {money((order.total + order.shippingcharges - order.discount)  )}
                                         </td>
 
                                         <td className="px-5 py-4 text-sm text-gray-500">

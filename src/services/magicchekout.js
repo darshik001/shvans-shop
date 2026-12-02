@@ -67,12 +67,11 @@ export const razorpayMagickchekout = async (
               response.razorpay_signature
             );
 
-            console.log(verifyResponse, "verifyResponse");
+            
 
             // Payment Verified
             if (verifyResponse.success && verifyResponse.order) {
-            console.log("Running")
-              const result = dispatch(ClearCarts());
+             dispatch(ClearCarts());
 
               navigate("/order-success", {
                 state: {

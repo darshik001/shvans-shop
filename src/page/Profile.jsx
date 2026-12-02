@@ -17,6 +17,7 @@ import {
   FaBan,
   FaUndo,
   FaStar,
+  FaTag,
 } from "react-icons/fa";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -1009,16 +1010,44 @@ const Profile = () => {
                             </div>
 
                             {/* Order Total */}
-                            <div className="flex flex-col justify-between gap-3 bg-[#30241f] p-5 text-white sm:flex-row sm:items-center lg:px-7">
-                              <div className="flex items-center gap-2 text-sm">
-                                <FaTruck className="text-[#d8b58e]" />
-                                Order Total
-                              </div>
+                            <div className="bg-[#30241f] p-5 text-white lg:px-7">
 
-                              <div className="text-xl font-semibold">
-                                ₹{formatAmount(order.total)}
-                              </div>
-                            </div>
+  {/* Shipping Charges */}
+  <div className="flex items-center justify-between py-2 text-sm">
+    <div className="flex items-center gap-2 text-[#d8b58e]">
+      <FaTruck />
+      Shipping Charges
+    </div>
+
+    <span>
+      + ₹{formatAmount(order.shippingcharges || 0)}
+    </span>
+  </div>
+
+  {/* Discount */}
+  <div className="flex items-center justify-between py-2 text-sm">
+    <div className="flex items-center gap-2 text-[#d8b58e]">
+      <FaTag />
+      Discount
+    </div>
+
+    <span className="text-green-400">
+      - ₹{formatAmount(order.discount || 0)}
+    </span>
+  </div>
+
+  {/* Order Total */}
+  <div className="mt-3 flex items-center justify-between border-t border-white/20 pt-4">
+    <div className="text-sm font-medium">
+      Order Total
+    </div>
+
+    <div className="text-xl font-semibold">
+      ₹{formatAmount((order.total + order.shippingcharges || 0) - (order.discount || 0))}
+    </div>
+  </div>
+
+</div>
                           </div>
                         );
                       })}
