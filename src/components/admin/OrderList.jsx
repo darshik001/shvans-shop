@@ -55,7 +55,7 @@ const formatStatus = (status) =>
         ?.replaceAll("_", " ")
         .replace(/\b\w/g, (char) => char.toUpperCase()) || "-";
 
-const money = (value) =>`₹${Number(value || 0).toLocaleString("en-IN")}`;
+const money = (value) => `₹${Number(value || 0).toLocaleString("en-IN")}`;
 
 const InfoItem = ({ label, value, icon: Icon }) => (
     <div className="min-w-0">
@@ -197,7 +197,7 @@ const OrderDetailsModal = ({ order, onClose }) => {
                                 <div className="sm:col-span-2">
                                     <InfoItem
                                         label="Full Address"
-                                        value={addressText ||address.fullAddress ||"-"}
+                                        value={addressText || address.fullAddress || "-"}
                                     />
                                 </div>
                             </div>
@@ -331,6 +331,33 @@ const OrderDetailsModal = ({ order, onClose }) => {
                                 />
                             </div>
                         </DetailSection>
+                        {/* Refund Details */}
+                        {
+                            order.refundData && (
+                                <DetailSection title="Refund Details" icon={FiCreditCard}>
+                                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                        <InfoItem
+                                            label="Payment Method"
+                                            value={order.refundData.method}
+                                        />
+                                        <InfoItem
+                                            label="Payment Status"
+                                            value={formatStatus(order.refundData.status)}
+                                        />
+                                        <InfoItem
+                                            label="Refund ID"
+                                            value={order.refundData.refundId}
+                                        />
+                                        <InfoItem
+                                            label="Completed At"
+                                            value={formatDate(order.refundData.refundedAt)}
+                                        />
+                                    </div>
+                                </DetailSection>
+                            )
+                        }
+
+
 
                         {/* Shipment Details */}
                         <DetailSection title="Shipment Details" icon={FiTruck}>
@@ -387,11 +414,11 @@ const OrderDetailsModal = ({ order, onClose }) => {
                                     <span>{money(order.discount)}</span>
                                 </div>
 
-                               
+
 
                                 <div className="flex justify-between text-sm text-gray-600">
                                     <span>Shipping Charge</span>
-                                    <span>{money(order.shippingcharges )}</span>
+                                    <span>{money(order.shippingcharges)}</span>
                                 </div>
 
                                 <div className="border-t border-gray-200 pt-3">
@@ -786,7 +813,7 @@ const OrderList = () => {
                                         </td>
 
                                         <td className="px-5 py-4 font-semibold text-gray-800">
-                                            {money((order.total + order.shippingcharges - order.discount)  )}
+                                            {money((order.total + order.shippingcharges - order.discount))}
                                         </td>
 
                                         <td className="px-5 py-4 text-sm text-gray-500">
