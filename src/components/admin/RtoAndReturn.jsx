@@ -413,7 +413,7 @@ const RtoAndReturn = () => {
                                             Grand Total
                                         </span>
                                         <span className="font-bold text-lg text-[#a77b51]">
-                                            {formatPrice(selectedOrder.total)}
+                                            {formatPrice((selectedOrder.total + selectedOrder.shippingcharges) - selectedOrder.discount)}
                                         </span>
                                     </div>
                                 </div>
