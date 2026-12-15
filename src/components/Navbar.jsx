@@ -71,7 +71,7 @@ const Navbar = () => {
           className="flex shrink-0 items-center"
         >
           <img
-            src="/shveraa.png"
+            src="/shvans-logo.svg"
             alt="SHVANS Fragrance"
             className="h-12 w-auto max-w-[180px] object-contain sm:h-14 sm:max-w-[200px]"
           />

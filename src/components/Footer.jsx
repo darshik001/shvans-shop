@@ -5,19 +5,15 @@ import { FaFacebookF } from "react-icons/fa";
 
 const Footer = () => {
     const collections = [
-        { name: "Rings", path: "/shop?category=rings" },
-        { name: "Necklaces", path: "/shop?category=necklaces" },
-        { name: "Earrings", path: "/shop?category=earrings" },
-        { name: "Bracelets", path: "/shop?category=bracelets" },
-        { name: "Pendants", path: "/shop?category=pendants" },
+        { name: "Men's", path: "/shop?category=mens" },
     ];
 
     const customerLinks = [
         { name: "About Us", path: "/about" },
+        { name: "Shop Fragrances", path: "/shop" },
         { name: "Contact Us", path: "/contact" },
-        { name: "Ring Size Guide", path: "/size-guide" },
         { name: "Return & Exchange", path: "/return-policy" },
-        { name: "Shipping Policy", path: "/shipping" },
+        { name: "Privacy Policy", path: "/privacy-policy" },
     ];
 
     const legalLinks = [
@@ -35,10 +31,10 @@ const Footer = () => {
                         <FiShield className="shrink-0 text-[#d6a18f]" size={27} />
                         <div>
                             <h3 className="text-sm font-semibold text-white">
-                                925 Sterling Silver
+                                Long-Lasting Scents
                             </h3>
                             <p className="mt-1 text-xs leading-5 text-[#aaa19a]">
-                                Crafted with care and precision
+                                Crafted with fine fragrance oils
                             </p>
                         </div>
                     </div>
@@ -47,10 +43,10 @@ const Footer = () => {
                         <FiStar className="shrink-0 text-[#d6a18f]" size={27} />
                         <div>
                             <h3 className="text-sm font-semibold text-white">
-                                Elegant Designs
+                                Signature Blends
                             </h3>
                             <p className="mt-1 text-xs leading-5 text-[#aaa19a]">
-                                Everyday elegance, timeless style
+                                Curated notes for every occasion
                             </p>
                         </div>
                     </div>
@@ -88,19 +84,19 @@ const Footer = () => {
                     <div>
                         <Link
                             to="/"
-                            aria-label="Shvans Jewellery Home"
+                            aria-label="SHVANS Fragrance Home"
                             className="inline-flex items-center"
                         >
                             <img
-                                src="/logo.png"
-                                alt="SHVANS Jewellery"
+                                src="/shvans-logo-light.svg"
+                                alt="SHVANS Fragrance"
                                 className="h-14 w-auto max-w-[200px] object-contain"
                             />
                         </Link>
 
                         <p className="mt-5 max-w-sm text-sm leading-7 text-[#aaa19a]">
-                            Discover timeless silver jewellery designed to celebrate your
-                            style. Elegant pieces for everyday moments and special occasions.
+                            Discover signature fragrances crafted to celebrate your
+                            presence. Memorable scents for everyday moments and special occasions.
                         </p>
 
                         <div className="mt-5 space-y-3 text-sm">
@@ -119,10 +115,10 @@ const Footer = () => {
                             <p className="text-[#aaa19a]">
                                 <span className="font-medium text-white">Email:</span>{" "}
                                 <a
-                                    href="mailto:shvera925@gmail.com"
+                                    href="mailto:support@shvans.com"
                                     className="break-all transition hover:text-[#e8a598]"
                                 >
-                                    shvera925@gmail.com
+                                    support@shvans.com
                                 </a>
                             </p>
                         </div>
@@ -208,11 +204,11 @@ const Footer = () => {
                         <div className="mt-6 space-y-5">
                             <div>
                                 <h4 className="text-sm font-medium text-white">
-                                    Quality Craftsmanship
+                                    Fine Fragrance Craft
                                 </h4>
                                 <p className="mt-2 text-xs leading-6 text-[#aaa19a]">
-                                    Thoughtfully designed jewellery with attention to every
-                                    detail.
+                                    Thoughtfully blended fragrances with attention to every
+                                    note.
                                 </p>
                             </div>
 
@@ -263,7 +259,7 @@ const Footer = () => {
                 {/* Copyright */}
                 <div className="mt-7 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row">
                     <p className="text-center text-xs leading-6 text-[#8f8780] sm:text-left">
-                        © {new Date().getFullYear()} Shvans Jewels. All Rights Reserved.
+                        © {new Date().getFullYear()} SHVANS Fragrance. All Rights Reserved.
                     </p>
 
                     <div className="flex flex-wrap items-center justify-center gap-2">

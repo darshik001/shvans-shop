@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 84" width="320" height="84" fill="none">
+  <!-- Minimalist luxury perfume flacon emblem -->
+  <g transform="translate(8, 10)">
+    <!-- Cap -->
+    <rect x="19" y="2" width="14" height="8" rx="1.5" fill="#a77b51"/>
+    <!-- Neck -->
+    <rect x="22" y="10" width="8" height="5" fill="#30241f"/>
+    <!-- Shoulder & Bottle -->
+    <path d="M12 22C12 18.6863 14.6863 16 18 16H34C37.3137 16 40 18.6863 40 22V54C40 57.3137 37.3137 60 34 60H18C14.6863 60 12 57.3137 12 54V22Z" stroke="#30241f" stroke-width="2"/>
+    <!-- Inner label frame -->
+    <rect x="17" y="26" width="18" height="22" rx="1" stroke="#a77b51" stroke-width="1.2"/>
+    <!-- Subtle scent spark -->
+    <path d="M26 32L27.2 35.8L31 37L27.2 38.2L26 42L24.8 38.2L21 37L24.8 35.8L26 32Z" fill="#a77b51"/>
+  </g>
+
+  <!-- Brand Wordmark -->
+  <text x="66" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" letter-spacing="7" fill="#30241f">
+    SHVANS
+  </text>
+
+  <!-- Divider & Subtitle -->
+  <line x1="68" y1="54" x2="112" y2="54" stroke="#a77b51" stroke-width="1"/>
+  <text x="120" y="58" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="500" letter-spacing="5.5" fill="#a77b51">
+    FRAGRANCE
+  </text>
+</svg>
