@@ -6,6 +6,7 @@ import {
   FiHeart,
   FiShoppingBag,
 } from "react-icons/fi";
+import { getProductFallbackImage, handleProductImageError } from "../utils/productImageFallback";
 
 const ProductCard = ({
   product,
@@ -52,10 +53,11 @@ const ProductCard = ({
         to={`/product/${product?._id}`}
         className="relative block overflow-hidden bg-[#f7f1e9]"
       >
-        {image ? (
+        {image || getProductFallbackImage(product?.name) ? (
           <img
-            src={image}
+            src={image || getProductFallbackImage(product?.name)}
             alt={product?.name}
+            onError={(e) => handleProductImageError(e, product?.name)}
             className="h-56 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-72"
           />
         ) : (

@@ -12,6 +12,7 @@ import {
 } from "react-icons/fi";
 
 import { AddToCart } from "../toolkit/slices/user/carts";
+import { getProductFallbackImage, handleProductImageError } from "../utils/productImageFallback";
 import axios from "axios";
 
 const ProductDetails = () => {
@@ -19,15 +20,23 @@ const ProductDetails = () => {
     const dispatch = useDispatch();
 
     const products = useSelector((state) => state.userProducts.products || []);
+    const productsLoading = useSelector((state) => state.userProducts.isLoading);
 
     const [selectedImage, setSelectedImage] = useState(0);
     const [selectedVariant, setSelectedVariant] = useState(0);
     const [quantity, setQuantity] = useState(1);
     const [showAllReviews, setShowAllReviews] = useState(false);
     const [reviews, setreviews] = useState([])
+    const [initialCheckDone, setInitialCheckDone] = useState(products.length > 0);
     const isLoading = useSelector(
         (state) => state.carts.isLoading
     );
+
+    useEffect(() => {
+        if (!productsLoading) {
+            setInitialCheckDone(true);
+        }
+    }, [productsLoading]);
 
     // Current Product
     const product = useMemo(
@@ -75,6 +84,15 @@ const ProductDetails = () => {
             );
         });
     }, [products, product]);
+
+    if (!product && (productsLoading || !initialCheckDone)) {
+        return (
+            <div className="min-h-[70vh] flex flex-col items-center justify-center bg-[#faf8f5] px-4">
+                <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#e5d8ca] border-t-[#a77b51]" />
+                <p className="mt-4 text-sm text-[#6b5e54]">Loading product...</p>
+            </div>
+        );
+    }
 
     if (!product) {
         return (
@@ -162,10 +180,11 @@ const ProductDetails = () => {
 
                         <div className="bg-white border border-[#eee5dc] overflow-hidden aspect-square">
 
-                            {images.length > 0 ? (
+                            {images.length > 0 || getProductFallbackImage(product.name) ? (
                                 <img
-                                    src={images[selectedImage]}
+                                    src={images[selectedImage] || getProductFallbackImage(product.name)}
                                     alt={product.name}
+                                    onError={(e) => handleProductImageError(e, product.name)}
                                     className="w-full h-full object-cover"
                                 />
                             ) : (
@@ -192,6 +211,7 @@ const ProductDetails = () => {
                                         <img
                                             src={image}
                                             alt={`${product.name} ${index + 1}`}
+                                            onError={(e) => handleProductImageError(e, product.name)}
                                             className="w-full h-full object-cover"
                                         />
                                     </button>
@@ -571,10 +591,11 @@ const ProductDetails = () => {
 
                                         <div className="aspect-square overflow-hidden bg-[#f5f0ea]">
 
-                                            {itemImage ? (
+                                            {itemImage || getProductFallbackImage(item.name) ? (
                                                 <img
-                                                    src={itemImage}
+                                                    src={itemImage || getProductFallbackImage(item.name)}
                                                     alt={item.name}
+                                                    onError={(e) => handleProductImageError(e, item.name)}
                                                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                                                 />
                                             ) : (

@@ -7,6 +7,7 @@ import { UpdateCartQuantity } from "../toolkit/slices/user/carts";
 
 import { toast } from "react-toastify";
 import { razorpayMagickchekout } from "../services/magicchekout";
+import { getProductFallbackImage, handleProductImageError } from "../utils/productImageFallback";
 
 const Cart = () => {
     const dispatch = useDispatch();
@@ -201,10 +202,11 @@ const Cart = () => {
                                         to={`/product/${item.productId}`}
                                         className="w-full sm:w-32 h-36 sm:h-36 bg-[#f5f0ea] shrink-0 overflow-hidden"
                                     >
-                                        {image ? (
+                                        {image || getProductFallbackImage(product?.name) ? (
                                             <img
-                                                src={image}
+                                                src={image || getProductFallbackImage(product?.name)}
                                                 alt={product?.name || "Product"}
+                                                onError={(e) => handleProductImageError(e, product?.name)}
                                                 className="w-full h-full object-cover"
                                             />
                                         ) : (
